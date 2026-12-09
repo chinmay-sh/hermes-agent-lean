@@ -1,6 +1,5 @@
 name: build-lean
 on:
-  schedule: [{ cron: "0 6 * * *" }]   # daily; skips if already built
   workflow_dispatch:
     inputs:
       tag: { description: "Upstream tag (blank = latest release)", required: false }
