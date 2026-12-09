@@ -27,7 +27,7 @@
 | 🏛️ Upstream [Hermes Agent](https://github.com/NousResearch/hermes-agent) | ![upstream](https://img.shields.io/github/v/release/NousResearch/hermes-agent?label=release) |
 | 🪶 This image (`hermes-agent-lean`) | ![ours](https://img.shields.io/github/v/tag/chinmay-sh/hermes-agent-lean?label=tag) |
 
-Each upstream release `vYYYY.M.D` gets a matching image tag, so the two should normally match within a day.
+Each upstream release `vX.Y.Z` (e.g. `v1.0.0`) gets a matching image tag, so the two should normally match within a day.
 
 > [!NOTE]
 > Badges are live (shields.io) and reflect the latest upstream release and the latest tag in this repo.
@@ -69,9 +69,9 @@ Kapso needs a public HTTPS webhook at `https://<your-hostname>/kapso/webhook`, s
 
 | Tag | Meaning |
 |---|---|
-| `vYYYY.M.D` | Built from that upstream release tag |
+| `vX.Y.Z` | Built from that upstream release tag |
 | `latest` | Most recent release built |
-| `vYYYY.M.D-kapso` | Same release, with the Kapso plugin baked in |
+| `vX.Y.Z-kapso` | Same release, with the Kapso plugin baked in |
 | `latest-kapso` | Most recent release built, with the Kapso plugin baked in |
 
 Only `linux/amd64` is built.
