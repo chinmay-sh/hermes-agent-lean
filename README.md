@@ -2,13 +2,13 @@
 
 # 🪶 hermes-agent-lean
 
-**A slimmer Docker image of [Hermes Agent](https://github.com/NousResearch/hermes-agent), rebuilt automatically for every upstream release.**
+**A slimmer Docker image of [Hermes Agent](https://github.com/NousResearch/hermes-agent), built per upstream release.**
 
 [![Upstream Hermes release](https://img.shields.io/github/v/release/NousResearch/hermes-agent?label=upstream%20hermes&logo=github&color=blueviolet)](https://github.com/NousResearch/hermes-agent/releases/latest)
 [![Our latest version](https://img.shields.io/github/v/tag/chinmay-sh/hermes-agent-lean?label=hermes-agent-lean&logo=docker&color=2496ED)](https://github.com/chinmay-sh/hermes-agent-lean/tags)
 [![Build](https://img.shields.io/github/actions/workflow/status/chinmay-sh/hermes-agent-lean/build.yml?label=build&logo=githubactions&logoColor=white)](https://github.com/chinmay-sh/hermes-agent-lean/actions/workflows/build.yml)
 ![Platform](https://img.shields.io/badge/platform-linux%2Famd64-informational?logo=linux&logoColor=white)
-![Rebuilt daily](https://img.shields.io/badge/rebuilt-daily%2006%3A00%20UTC-success)
+![Manual builds](https://img.shields.io/badge/builds-manual-informational)
 
 [What's different](#-whats-different-from-the-official-image) ·
 [Kapso variant](#-the--kapso-variant) ·
@@ -27,7 +27,7 @@
 | 🏛️ Upstream [Hermes Agent](https://github.com/NousResearch/hermes-agent) | ![upstream](https://img.shields.io/github/v/release/NousResearch/hermes-agent?label=release) |
 | 🪶 This image (`hermes-agent-lean`) | ![ours](https://img.shields.io/github/v/tag/chinmay-sh/hermes-agent-lean?label=tag) |
 
-Each upstream release `vX.Y.Z` (e.g. `v1.0.0`) gets a matching image tag, so the two should normally match within a day.
+Each upstream release `vX.Y.Z` (e.g. `v1.0.0`) gets a matching image tag when the build workflow is run for it.
 
 > [!NOTE]
 > Badges are live (shields.io) and reflect the latest upstream release and the latest tag in this repo.
@@ -98,7 +98,7 @@ docker compose pull && docker compose up -d
 
 ## ⚙️ How the build works
 
-[`.github/workflows/build.yml`](.github/workflows/build.yml) runs daily at 06:00 UTC. It can also be started by hand from the Actions tab, with an optional tag.
+[`.github/workflows/build.yml`](.github/workflows/build.yml) runs only when started by hand from the Actions tab (**Run workflow**), with an optional upstream tag (blank = latest release).
 
 1. Find the latest upstream release (or use the tag given).
 2. Skip if that tag is already on Docker Hub.
